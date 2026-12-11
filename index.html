@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NDSS | Dominion NABS Security Service</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
   --body:'Public Sans',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
 a{color:inherit}
 h1,h2,h3,h4,p,ul{margin:0}
@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
 .hero-mid{text-align:center;padding-top:56px;padding-bottom:40px;min-height:330px}
 .badge{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;font-weight:600;color:#E6ECF5}
 .badge b{color:var(--orange-light);font-weight:700}
-.hero h1{font-family:var(--display);font-weight:700;font-size:78px;line-height:1;text-transform:uppercase;margin-top:18px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:78px;line-height:1;text-transform:uppercase;margin-top:18px;overflow-wrap:break-word}
 .hero h1 span{display:block;color:var(--orange-light)}
 .hero p.sub{max-width:62ch;margin:20px auto 0;font-size:18px;color:#E6ECF5}
 .nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;padding:0 16px}
@@ -129,7 +129,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
 /* dashboard */
 .dash{background:var(--paper);padding:88px 0}
 .tiles{display:flex;flex-wrap:wrap;gap:20px;margin-top:44px}
-.tile{flex:1 1 300px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.tile{flex:1 1 300px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.tile .tph{width:100%;aspect-ratio:16 / 9;object-fit:cover;background:#CBD3DF}
+.tile .tin{display:flex;gap:16px;align-items:center;padding:18px 20px}
 .tile .ib{width:48px;height:48px;border-radius:8px;background:#E8EEF7;color:var(--slate);display:flex;align-items:center;justify-content:center;flex:none}
 .tile b{display:block;font-family:var(--display);font-size:32px;line-height:1.05;color:var(--slate)}
 .tile .t{font-weight:700;font-size:14px;line-height:1.3}
@@ -179,15 +181,51 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
 .foot .ci svg{width:18px;height:18px;color:var(--orange-light);flex:none;margin-top:3px}
 .legal{background:#121926;color:#AAB4C5;font-size:12px;text-align:center;padding:16px 24px}
 
+@media (max-width:1024px){
+  .hero h1{font-size:62px}
+  .h2{font-size:40px}
+  .welcome .wrap{gap:40px}
+}
 @media (max-width:760px){
-  .wrap{padding-left:16px;padding-right:16px}
-  .hero h1{font-size:46px}
-  .h2{font-size:36px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .topbar .left{justify-content:center}
+  .hero-head{justify-content:center;text-align:center}
+  .brand{justify-content:center}
+  .pills{justify-content:center}
+  .hero h1{font-size:44px}
+  .hero p.sub{font-size:16px}
+  .hero-mid{padding-top:32px;padding-bottom:24px;min-height:0}
+  .h2{font-size:34px}
   .quote{display:none}
-  .stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.2)}
-  .nav > li > a{padding:12px 12px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav > li{flex:none}
+  .nav > li > a{padding:14px 14px;white-space:nowrap}
   .sub-menu{display:none!important}
-  .welcome,.mandates,.dash,.news,.partners{padding:60px 0}
+  .stats{margin-top:20px}
+  .stat{flex:1 1 50%;border-right:0;border-bottom:1px solid rgba(255,255,255,.2);padding:12px 8px}
+  .stat b{font-size:28px}
+  .welcome,.mandates,.dash,.news,.partners{padding:56px 0}
+  .portrait{flex:1 1 100%;max-width:420px;margin:0 auto}
+  .cards3,.tiles,.ngrid{gap:20px;margin-top:32px}
+  .card{padding:22px}
+  .mv{padding:56px 0}
+  .mv .wrap{gap:36px}
+  .scroller-wrap{gap:6px}
+  .arrow{width:40px;height:40px}
+  .logo-box{flex-basis:160px;height:96px}
+  .foot .wrap{gap:28px;padding-top:40px}
+  .center-btn .btn,.join .btn{width:100%;justify-content:center}
+}
+@media (max-width:420px){
+  .hero h1{font-size:34px}
+  .slide h1{font-size:34px}
+  .brand-t{font-size:24px}
+  .tile .tin{padding:14px 16px}
+  .join{padding:28px 16px}
+  .btn{padding:14px 18px}
+  .form{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-bg,.hd i{transition:none}}
 </style>
@@ -238,7 +276,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
 
 <!-- 2. Hero carousel, navigation and key figures -->
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="Featured messages">
-  <div class="hero-bg" id="hero-bg" style="background-image:url('https://picsum.photos/seed/ndss-hero-1/1600/900')"></div>
+  <div class="hero-bg" id="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1772743227731-e16af7c8d85a?auto=format&fit=crop&q=70&w=1600')"></div>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <div class="wrap hero-head">
@@ -291,7 +329,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
 <section class="welcome" id="welcome">
   <div class="wrap">
     <div class="portrait">
-      <div class="frame"><img src="https://picsum.photos/seed/ndss-leader/640/800" alt="Photo of the NDSS head"></div>
+      <div class="frame"><img data-seed="leader" src="https://images.unsplash.com/photo-1566245024852-04fbf7842ce9?auto=format&fit=crop&q=70&w=640&h=800" alt="Photo of the NDSS head"></div>
       <div class="cap"><b>[FULL NAME]</b><span>[TITLE], NDSS</span></div>
     </div>
     <div class="msg">
@@ -364,12 +402,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
     <div class="rule"></div>
     <p class="lede">Stay informed about our operations and initiatives. Figures are updated regularly.</p>
     <div class="tiles" style="text-align:left">
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-users"/></svg></div><div><b>[000]</b><div class="t">Personnel deployed</div><div class="s">Across all posts</div></div></div>
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-route"/></svg></div><div><b>[000]</b><div class="t">Escorts completed</div><div class="s">Since launch</div></div></div>
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-building"/></svg></div><div><b>[000]</b><div class="t">Client sites guarded</div><div class="s">Offices, estates and sites</div></div></div>
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-shield"/></svg></div><div><b>[000]</b><div class="t">Security operations</div><div class="s">Quarterly average</div></div></div>
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-search"/></svg></div><div><b>[000]</b><div class="t">Incidents responded to</div><div class="s">Quarterly average</div></div></div>
-      <div class="tile"><div class="ib"><svg class="ico"><use href="#i-cap"/></svg></div><div><b>[000]</b><div class="t">Schools registered</div><div class="s">Under our watch</div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash1" src="https://images.unsplash.com/photo-1556474835-47da4fcf709c?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-users"/></svg></div><div><b>[000]</b><div class="t">Personnel deployed</div><div class="s">Across all posts</div></div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash2" src="https://images.unsplash.com/photo-1590094585554-ceb424f815cf?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-route"/></svg></div><div><b>[000]</b><div class="t">Escorts completed</div><div class="s">Since launch</div></div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash3" src="https://images.unsplash.com/photo-1791133415535-7fbb773a29c7?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-building"/></svg></div><div><b>[000]</b><div class="t">Client sites guarded</div><div class="s">Offices, estates and sites</div></div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash4" src="https://images.unsplash.com/photo-1581568736305-49a04e012c13?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-shield"/></svg></div><div><b>[000]</b><div class="t">Security operations</div><div class="s">Quarterly average</div></div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash5" src="https://images.unsplash.com/photo-1605071483252-41904a888644?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-search"/></svg></div><div><b>[000]</b><div class="t">Incidents responded to</div><div class="s">Quarterly average</div></div></div></div>
+      <div class="tile"><img class="tph" data-seed="dash6" src="https://images.unsplash.com/photo-1729799959058-bda08177a84c?auto=format&fit=crop&q=70&w=700&h=394" alt=""><div class="tin"><div class="ib"><svg class="ico"><use href="#i-cap"/></svg></div><div><b>[000]</b><div class="t">Schools registered</div><div class="s">Under our watch</div></div></div></div>
     </div>
     <div class="join">
       <h3>Join the Network of Protected Schools</h3>
@@ -387,12 +425,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
     <div class="rule"></div>
     <p class="lede">Stay informed about our operations, training and community initiatives.</p>
     <div class="ngrid" style="text-align:left">
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-1/800/500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>NDSS announces its launch and first areas of operation</h3><div class="d">[DATE]</div></div></article>
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-2/800/500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>First recruitment notice opens for new personnel</h3><div class="d">[DATE]</div></div></article>
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-3/800/500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>How to recognise and verify an NDSS officer</h3><div class="d">[DATE]</div></div></article>
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-4/800/500" alt=""><span class="tag">FEATURED ARTICLE</span></div><div class="bd"><h3>Inside NDSS training: discipline, drills and conduct</h3><div class="d">[DATE]</div></div></article>
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-5/800/500" alt=""><span class="tag">FEATURED ARTICLE</span></div><div class="bd"><h3>Planning a safe convoy: what clients should prepare</h3><div class="d">[DATE]</div></div></article>
-      <article class="ncard"><div class="ph"><img src="https://picsum.photos/seed/ndss-news-6/800/500" alt=""><span class="tag">COURTESY VISIT</span></div><div class="bd"><h3>NDSS management receives partners at head office</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news1" src="https://images.unsplash.com/photo-1652739758426-56a564265f9e?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>NDSS announces its launch and first areas of operation</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news2" src="https://images.unsplash.com/photo-1485230405346-71acb9518d9c?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>First recruitment notice opens for new personnel</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news3" src="https://images.unsplash.com/photo-1773580995586-b0195c43386c?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">PRESS RELEASE</span></div><div class="bd"><h3>How to recognise and verify an NDSS officer</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news4" src="https://images.unsplash.com/photo-1560996667-33386f60e00b?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">FEATURED ARTICLE</span></div><div class="bd"><h3>Inside NDSS training: discipline, drills and conduct</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news5" src="https://images.unsplash.com/photo-1759937757051-12bf904df619?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">FEATURED ARTICLE</span></div><div class="bd"><h3>Planning a safe convoy: what clients should prepare</h3><div class="d">[DATE]</div></div></article>
+      <article class="ncard"><div class="ph"><img data-seed="news6" src="https://images.unsplash.com/photo-1759542877976-5d870f7cd0a9?auto=format&fit=crop&q=70&w=800&h=500" alt=""><span class="tag">COURTESY VISIT</span></div><div class="bd"><h3>NDSS management receives partners at head office</h3><div class="d">[DATE]</div></div></article>
     </div>
     <div class="center-btn"><a class="btn" href="#news"><svg class="ico" style="width:16px;height:16px"><use href="#i-arrow"/></svg>View all news</a></div>
   </div>
@@ -510,20 +548,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
   }
   function fixImg(t) {
     if (!t || t.tagName !== 'IMG' || t.dataset.fb) return;
-    var m = /seed\/([^/]+)/.exec(t.getAttribute('src') || '');
-    if (!m) return;
+    var seed = t.dataset.seed;
+    if (!seed) return;
     t.dataset.fb = '1';
-    t.src = scene(m[1], 800, 500, m[1] === 'ndss-leader' ? 'person' : '');
+    t.src = scene(seed, 800, 500, seed === 'leader' ? 'person' : '');
   }
   document.addEventListener('error', function (e) { fixImg(e.target); }, true);
   Array.prototype.forEach.call(document.images, function (im) { if (im.complete && im.naturalWidth === 0) fixImg(im); });
 
   var slides = [
-    { img: 'https://picsum.photos/seed/ndss-hero-1/1600/900', l1: 'Safeguarding lives', l2: '& property',
+    { img: 'https://images.unsplash.com/photo-1772743227731-e16af7c8d85a?auto=format&fit=crop&q=70&w=1600', l1: 'Safeguarding lives', l2: '& property',
       text: 'From premises guarding to convoy escorts, our uniformed personnel stand ready: professional, disciplined and always on duty for our clients.' },
-    { img: 'https://picsum.photos/seed/ndss-hero-2/1600/900', l1: 'Secure movement,', l2: 'route by route',
+    { img: 'https://images.unsplash.com/photo-1590094585554-ceb424f815cf?auto=format&fit=crop&q=70&w=1600', l1: 'Secure movement,', l2: 'route by route',
       text: 'Escort teams for vehicles, cargo and passengers, led by a named team leader on every movement.' },
-    { img: 'https://picsum.photos/seed/ndss-hero-3/1600/900', l1: 'Join a disciplined', l2: 'team',
+    { img: 'https://images.unsplash.com/photo-1762474293029-6a7f3698312c?auto=format&fit=crop&q=70&w=1600', l1: 'Join a disciplined', l2: 'team',
       text: 'We are recruiting Nigerians of good character. Every applicant is screened before selection.' }
   ];
   var bg = document.getElementById('hero-bg');
@@ -540,7 +578,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
     b.type = 'button'; b.className = 'hd';
     b.setAttribute('aria-label', 'Show slide ' + (i + 1));
     b.innerHTML = '<i></i>';
-    b.addEventListener('click', function () { userMoved = true; stop(); show(i); });
+    b.addEventListener('click', function () { show(i); start(); });
     dotsBox.appendChild(b);
     return b;
   });
@@ -553,12 +591,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-light);outli
       if (n === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
   }
-  function start() { if (reduce || userMoved) return; stop(); timer = setInterval(function () { show(cur + 1); }, 7000); }
+  function start() { if (reduce) return; stop(); timer = setInterval(function () { show(cur + 1); }, 5000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  var hero = document.getElementById('top');
-  hero.addEventListener('mouseenter', stop);
-  hero.addEventListener('mouseleave', start);
-  hero.addEventListener('focusin', stop);
   show(0); start();
 
   var sc = document.getElementById('p-scroll');
