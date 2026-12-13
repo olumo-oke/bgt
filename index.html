@@ -161,7 +161,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .scroller::-webkit-scrollbar{display:none}
 .logo-box{flex:0 0 200px;height:112px;background:var(--white);border:1px solid var(--line);border-radius:8px;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;color:#777565;font-size:13px;text-align:center;padding:10px}
 
-.logo-box svg{max-width:100%;height:60px;display:block}
+.logo-box{flex:0 0 200px;height:132px;gap:8px;flex-direction:column;scroll-snap-align:start;color:var(--green);font-weight:700}
+.logo-box img{width:100%;height:82px;max-width:150px;object-fit:contain;display:block}
+.logo-box span{font-size:12px;line-height:1.2;letter-spacing:.04em;text-align:center;color:var(--green)}
+.partner-note{max-width:780px;margin:18px auto 0;color:var(--muted);font-size:12px;line-height:1.5}
+
 
 /* footer */
 .foot{background:var(--slate);color:#DCE3EE;font-size:14px}
@@ -214,7 +218,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   .mv .wrap{gap:36px}
   .scroller-wrap{gap:6px}
   .arrow{width:40px;height:40px}
-  .logo-box{flex-basis:160px;height:96px}
+  .logo-box{flex-basis:160px;height:122px}
+  .logo-box img{height:76px;max-width:128px}
   .foot .wrap{gap:28px;padding-top:40px}
   .center-btn .btn,.join .btn{width:100%;justify-content:center}
 }
@@ -435,27 +440,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   </div>
 </section>
 
-<!-- 8. Partners carousel -->
+<!-- 8. Affiliations and public institutions carousel -->
 <section class="partners" id="partners">
   <div class="wrap center">
-    <div class="label">PARTNERSHIPS</div>
-    <h2 class="h2" style="margin-top:6px">Affiliations &amp; Partners</h2>
+    <div class="label">INSTITUTIONAL RECOGNITION</div>
+    <h2 class="h2" style="margin-top:6px">Affiliations &amp; Public Institutions</h2>
     <div class="rule"></div>
-    <p class="lede">Strengthening security through partnerships and collaboration with organisations that share our standards.</p>
+    <p class="lede">A visual directory of selected Nigerian public safety and national institutions.</p>
     <div class="scroller-wrap">
-      <button class="arrow" type="button" id="p-prev" aria-label="Previous partners"><svg class="ico"><use href="#i-left"/></svg></button>
-      <div class="scroller" id="p-scroll" tabindex="0" aria-label="Partner logos">
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Northgate Logistics (sample logo)"><rect x="4" y="10" width="40" height="40" rx="8" fill="#28583B"/><path d="M14 38l10-16 10 16z" fill="#fff"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Northgate</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">LOGISTICS</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Sahel Freight (sample logo)"><circle cx="24" cy="30" r="20" fill="#A92732"/><path d="M12 24h24M12 30h24M12 36h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Sahel</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">FREIGHT</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Crestview Estates (sample logo)"><path d="M4 30L24 10l20 20v20H4z" fill="#2F7F73"/><rect x="19" y="34" width="10" height="16" fill="#fff"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Crestview</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">ESTATES</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Bluepeak Energy (sample logo)"><circle cx="24" cy="30" r="20" fill="#477653"/><path d="M27 12L15 33h8l-2 15 12-22h-8z" fill="#fff"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Bluepeak</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">ENERGY</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Harmattan Foods (sample logo)"><path d="M6 46C6 22 22 10 44 10c0 24-14 38-38 36z" fill="#B7791F"/><path d="M10 44L34 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Harmattan</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">FOODS</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Unity Schools (sample logo)"><path d="M4 14c14-4 24-2 20 2v32c4-4-6-6-20-2z" fill="#8C4A4B"/><path d="M44 14c-14-4-24-2-20 2v32c-4-4 6-6 20-2z" fill="#9B7FA0"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Unity</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">SCHOOLS</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Meridian Bank (sample logo)"><rect x="4" y="12" width="40" height="8" fill="#263B2E"/><rect x="8" y="22" width="8" height="22" fill="#263B2E"/><rect x="20" y="22" width="8" height="22" fill="#263B2E"/><rect x="32" y="22" width="8" height="22" fill="#263B2E"/><rect x="4" y="46" width="40" height="6" fill="#263B2E"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Meridian</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">BANK</text></svg></div>
-        <div class="logo-box"><svg viewBox="0 0 200 60" role="img" aria-label="Delta Haulage (sample logo)"><path d="M24 8l22 42H2z" fill="none" stroke="#62764F" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="36" r="5" fill="#A92732"/><text x="54" y="35" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#263B2E">Delta</text><text x="55" y="50" font-family="Public Sans,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#777565">HAULAGE</text></svg></div>
+      <button class="arrow" type="button" id="p-prev" aria-label="Previous institutions"><svg class="ico"><use href="#i-left"/></svg></button>
+      <div class="scroller" id="p-scroll" tabindex="0" aria-label="Institution logos" aria-live="off">
+        <div class="logo-box"><img src="https://pbs.twimg.com/media/Gz8ntqfWIAE5AW_.jpg" alt="Nigeria Police Force emblem" loading="lazy" onerror="this.style.display='none'"><span>Nigeria Police Force</span></div>
+        <div class="logo-box"><img src="https://www.pngkey.com/png/full/237-2374134_nigeria-security-and-civil-defence-corps-logo.png" alt="Nigeria Security and Civil Defence Corps emblem" loading="lazy" onerror="this.style.display='none'"><span>Nigeria Security and Civil Defence Corps</span></div>
+        <div class="logo-box"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nigerian_Air_Force_emblem.svg" alt="Nigerian Air Force emblem" loading="lazy" onerror="this.style.display='none'"><span>Nigerian Air Force</span></div>
+        <div class="logo-box"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Nigerian_Army.svg" alt="Nigerian Army emblem" loading="lazy" onerror="this.style.display='none'"><span>Nigerian Army</span></div>
+        <div class="logo-box"><img src="https://www.ncpc.gov.ng/images/2018/02/07/coat_of_arms_of_nigeria.svg.png" alt="Federal Government of Nigeria coat of arms" loading="lazy" onerror="this.style.display='none'"><span>Federal Government of Nigeria</span></div>
       </div>
-      <button class="arrow" type="button" id="p-next" aria-label="Next partners"><svg class="ico"><use href="#i-right"/></svg></button>
+      <button class="arrow" type="button" id="p-next" aria-label="Next institutions"><svg class="ico"><use href="#i-right"/></svg></button>
     </div>
+    <p class="partner-note">These emblems are displayed for institutional identification only. Their appearance here does not imply endorsement, sponsorship, affiliation, or a formal partnership with DNSS.</p>
   </div>
 </section>
 
@@ -595,9 +598,43 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   show(0); start();
 
   var sc = document.getElementById('p-scroll');
-  function step() { return Math.max(220, Math.round(sc.clientWidth * 0.8)); }
-  document.getElementById('p-prev').addEventListener('click', function () { sc.scrollBy({ left: -step(), behavior: 'smooth' }); });
-  document.getElementById('p-next').addEventListener('click', function () { sc.scrollBy({ left: step(), behavior: 'smooth' }); });
+  var prev = document.getElementById('p-prev');
+  var next = document.getElementById('p-next');
+  var partnerTimer = null;
+  var partnerIndex = 0;
+  var partnerCards = Array.prototype.slice.call(sc.querySelectorAll('.logo-box'));
+  function partnerStep() {
+    var card = partnerCards[0];
+    if (!card) return 220;
+    var style = window.getComputedStyle(sc);
+    return card.getBoundingClientRect().width + (parseFloat(style.columnGap || style.gap) || 20);
+  }
+  function movePartner(direction) {
+    var maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    var target = sc.scrollLeft + direction * partnerStep();
+    if (target > maxScroll - 4) target = 0;
+    if (target < 0) target = maxScroll;
+    sc.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+    partnerIndex = Math.round(target / partnerStep());
+  }
+  function stopPartnerAuto() {
+    if (partnerTimer) { clearInterval(partnerTimer); partnerTimer = null; }
+  }
+  function startPartnerAuto() {
+    stopPartnerAuto();
+    if (reduce || document.hidden) return;
+    partnerTimer = setInterval(function () { movePartner(1); }, 4000);
+  }
+  prev.addEventListener('click', function () { movePartner(-1); startPartnerAuto(); });
+  next.addEventListener('click', function () { movePartner(1); startPartnerAuto(); });
+  sc.addEventListener('mouseenter', stopPartnerAuto);
+  sc.addEventListener('mouseleave', startPartnerAuto);
+  sc.addEventListener('focusin', stopPartnerAuto);
+  sc.addEventListener('focusout', startPartnerAuto);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopPartnerAuto(); else startPartnerAuto();
+  });
+  startPartnerAuto();
 })();
 </script>
 </body>
